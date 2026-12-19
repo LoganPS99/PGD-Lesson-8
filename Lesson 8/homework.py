@@ -71,7 +71,16 @@ def layout_items(new_items):
 
 
 def animate_items(new_items):
-    pass
+    global animations
+    for item in new_items:
+        duration=START_SPEED-current_level
+        animation=animate(item,duration=duration,on_finished=handle_game_over,y=HEIGHT)
+        animations.append(animation)
+
+def handle_game_over():
+    global game_over
+    game_over=True
+    
 
 
 
